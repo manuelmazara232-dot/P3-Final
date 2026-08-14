@@ -14,7 +14,7 @@ exports.get = async (req, res) => {
     }}
 
 exports.getByName  = async (req,res) => {
-var titulo = req.query.titulo;
+var titulo = req.params.titulo;
     try {
         var nombreFiltrado = escaparRegex(titulo);
         const libros = await Libro.find({
@@ -43,11 +43,22 @@ try {
      const modifiedLibro = await Libro.findByIdAndUpdate(idToModify, newLibro,  { new: true, runValidators: true });
      
     if(!modifiedLibro){res.status(404).json({error : "Libro no encontrado"})}
-
      res.status(200).json(modifiedLibro);
      
 } catch (error) {
     console.log(error);
 }
 
+}
+
+exports.delete = async (req, res) =>
+{
+    try{
+        const deleteId = req.params._id;
+        const deletedLibro = await Libro.findByIdAndDelete(deleteId);
+        res.json(deletedLibro)
+    }
+    catch(error){
+        console.log(error)
+    }
 }
