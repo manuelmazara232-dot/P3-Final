@@ -1,5 +1,5 @@
 const mongoose = require("mongoose")
-const libroSchema = require("../models/Libro")
+const Libro = require("../models/Libro")
 
 
 function escaparRegex(texto) {
@@ -7,7 +7,7 @@ function escaparRegex(texto) {
 }
 exports.get = async (req, res) => {
     try {
-        var libro = await libroSchema.find();
+        var libro = await Libro.find();
         res.json(libro);
     } catch (error) {
         console.log(error);
@@ -18,7 +18,7 @@ var titulo = req.query.titulo;
     try {
         var nombreFiltrado = escaparRegex(titulo);
         const libros = await Libro.find({
-            titulo: { $regex: nombre, $options: "i" }
+            titulo: { $regex: nombreFiltrado, $options: "i" }
         });
         res.json(libros);
      } catch (error) {
@@ -28,9 +28,9 @@ var titulo = req.query.titulo;
 
 exports.post = async (req,res) =>{
 try {
-    var libroAgregado = await new libroSchema(req.body);
-    var saveProduct = await libroAgregado.save();
-    res.status(210).json(savedProduct);
+    var libroAgregado =  new Libro(req.body);
+    var saveLibro = await libroAgregado.save();
+    res.status(201).json(saveLibro);
 } catch (error) {
     console.log(error)
 }
