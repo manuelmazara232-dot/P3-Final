@@ -7,8 +7,8 @@ function escaparRegex(texto) {
 }
 exports.get = async (req, res) => {
     try {
-        var libro = await Libro.find();
-        res.json(libro);
+        var libros = await Libro.find();
+        res.json(libros);
     } catch (error) {
         console.log(error);
     }}
@@ -33,6 +33,21 @@ try {
     res.status(201).json(saveLibro);
 } catch (error) {
     console.log(error)
+}
+
+}
+exports.put = async (req, res) => {
+try {
+    const idToModify = req.params._id;
+    var newLibro = req.body;
+     const modifiedLibro = await Libro.findByIdAndUpdate(idToModify, newLibro,  { new: true, runValidators: true });
+     
+    if(!modifiedLibro){res.status(404).json({error : "Libro no encontrado"})}
+
+     res.status(200).json(modifiedLibro);
+     
+} catch (error) {
+    console.log(error);
 }
 
 }
