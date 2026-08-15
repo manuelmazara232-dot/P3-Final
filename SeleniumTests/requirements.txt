@@ -1,0 +1,2 @@
+selenium>=4.20
+html-testRunner>=1.2.1

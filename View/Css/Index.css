@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+.contenedor {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 10px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.panel {
+  border: 1px solid #cccccc;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.fila {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.fila-checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.fila-checkbox label {
+  margin: 0;
+}
+
+label {
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 8px;
+  border: 1px solid #999999;
+  font-size: 14px;
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.fila-botones {
+  display: flex;
+  gap: 10px;
+}
+
+.fila-busqueda {
+  display: flex;
+  gap: 10px;
+}
+
+.fila-busqueda input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #999999;
+  font-size: 14px;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid #1a1a1a;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #333333;
+}
+
+#btnCancelar {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+.oculto {
+  display: none;
+}
+
+.mensaje {
+  margin-top: 10px;
+  font-size: 14px;
+  min-height: 18px;
+}
+
+.mensaje.error {
+  color: #b30000;
+}
+
+.mensaje.exito {
+  color: #006600;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #cccccc;
+  padding: 8px;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background-color: #f0f0f0;
+}
+
+.btn-accion {
+  margin-right: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn-eliminar {
+  background-color: #ffffff;
+  color: #b30000;
+  border-color: #b30000;
+}
+
+.btn-eliminar:hover {
+  background-color: #b30000;
+  color: #ffffff;
+}
